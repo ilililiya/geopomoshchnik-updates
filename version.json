@@ -1,0 +1,15 @@
+{
+  "version": "1.1.0",
+  "versionCode": 10100,
+  "releasedAt": "2026-12-31T14:10:29Z",
+  "minSupportedVersion": "1.0.0",
+  "apkUrl": "https://ilililiya.github.io/geopomoshchnik-updates/GeoPomoshchnik.apk",
+  "sha256": "9fb2176bf76a3a460c2e1313ac66d3990c87751a3bdb1bc2269eb4e5039b9de0",
+  "sizeBytes": 4058660,
+  "releaseNotes": [
+    "Сквозное зашифрованное облако между Xiaomi 14 и Xiaomi Pad 7 (GitHub, AES-256-GCM, PBKDF2-SHA256).",
+    "Профили изоляции: «Локально», «Мария Леонидовна», «Тест Ильи» и «Свой» — тестовые данные не попадают к маме.",
+    "Подключение второго устройства в один шаг по QR-коду (GEO1:...) и автоматический снимок отката перед слиянием.",
+    "Фоновая проверка обновлений через GitHub Pages и спокойный баннер обновления в один тап с проверкой SHA-256."
+  ]
+}

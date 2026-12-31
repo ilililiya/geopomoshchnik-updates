@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>ГеоПомощник — обновление приложения</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --surface: #ffffff;
+      --surface-soft: #eef2f5;
+      --ink: #18222b;
+      --muted: #536270;
+      --maritime: #1e4c66;
+      --maritime-hover: #173c51;
+      --brass: #b08d57;
+      --border: rgba(24, 34, 43, 0.1);
+      --shadow: 0 18px 48px rgba(30, 76, 102, 0.10);
+      --ok: #1d6b45;
+      --ok-bg: #e8f5ee;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111820;
+        --surface: #18232e;
+        --surface-soft: #202e3c;
+        --ink: #f1f4f7;
+        --muted: #a6b4c2;
+        --maritime: #4b94be;
+        --maritime-hover: #62a7cf;
+        --brass: #d1af79;
+        --border: rgba(255, 255, 255, 0.12);
+        --shadow: 0 20px 56px rgba(0, 0, 0, 0.42);
+        --ok: #7bd6a7;
+        --ok-bg: rgba(46, 160, 104, 0.18);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: max(28px, env(safe-area-inset-top)) 20px max(36px, env(safe-area-inset-bottom));
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 28px 24px 24px;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .badge-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1e4c66, #14364a);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .badge-icon svg {
+      width: 38px;
+      height: 38px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .pill-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      border-radius: 16px;
+      background: var(--maritime);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    @media (prefers-color-scheme: dark) {
+      .download-btn {
+        color: #0b1620;
+      }
+    }
+    .download-btn:hover { background: var(--maritime-hover); }
+    .download-btn:active { transform: scale(0.985); }
+    .section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    li + li { margin-top: 6px; }
+    .checksum {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" aria-label="Загрузка обновления ГеоПомощник">
+      <div class="hero">
+        <div class="badge-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="17" stroke="#d1af79" stroke-width="2" />
+            <ellipse cx="24" cy="24" rx="8.5" ry="17" stroke="#d1af79" stroke-width="1.4" opacity="0.85" />
+            <line x1="7" y1="24" x2="41" y2="24" stroke="#d1af79" stroke-width="1.4" opacity="0.85" />
+            <polygon points="24,9 27.2,20.8 39,24 27.2,27.2 24,39 20.8,27.2 9,24 20.8,20.8" fill="#f7f4ee" />
+            <polygon points="24,9 27.2,20.8 24,24" fill="#d1af79" />
+            <polygon points="39,24 27.2,27.2 24,24" fill="#d1af79" />
+            <polygon points="24,39 20.8,27.2 24,24" fill="#d1af79" />
+            <polygon points="9,24 20.8,20.8 24,24" fill="#d1af79" />
+            <circle cx="24" cy="24" r="2.2" fill="#1e4c66" />
+          </svg>
+        </div>
+        <div>
+          <h1>ГеоПомощник</h1>
+          <p class="subtitle">Официальная страница обновлений для Android</p>
+        </div>
+      </div>
+
+      <div class="meta">
+        <span class="pill pill-ok" id="ver-pill">Версия 1.1.0</span>
+        <span class="pill" id="date-pill">31 декабря 2026</span>
+        <span class="pill" id="size-pill">APK · ~4 МБ</span>
+      </div>
+
+      <a class="download-btn" id="dl-btn" href="./GeoPomoshchnik.apk" download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 21h14" />
+        </svg>
+        <span>Скачать GeoPomoshchnik.apk</span>
+      </a>
+      <div class="status" id="load-status">Проверка актуального файла version.json…</div>
+
+      <div class="section">
+        <h2>Что нового</h2>
+        <ul id="notes-list">
+          <li>Сквозное зашифрованное облако между Xiaomi 14 и Xiaomi Pad 7 (AES-256-GCM) с подключением по QR-коду.</li>
+          <li>Автоматическая проверка обновлений в один тап прямо из приложения.</li>
+          <li>10 реальных контурных карт Natural Earth, конструктор работ до 40 вариантов и офлайн-сканер OMR.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>Как обновить на Xiaomi 14 / Pad 7 (HyperOS)</h2>
+        <ol>
+          <li>Нажмите <strong>«Скачать GeoPomoshchnik.apk»</strong> и откройте загруженный файл.</li>
+          <li>Если система спросит разрешение, включите <em>«Разрешить установку из этого источника»</em> и нажмите <strong>«Обновить»</strong> — все классы, оценки и настройки сохранятся.</li>
+        </ol>
+        <div class="checksum" id="sha-box">SHA-256 загружается из version.json…</div>
+      </div>
+    </section>
+
+    <p class="footer">Для Марии Леонидовны Кудрявцевой · Работает офлайн и без VPN</p>
+  </main>
+
+  <script>
+    (function () {
+      function formatDateRu(iso) {
+        try {
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return iso;
+          return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+        } catch (e) { return iso; }
+      }
+      function formatSize(bytes) {
+        if (!bytes || bytes <= 0) return 'APK';
+        return 'APK · ' + (bytes / (1024 * 1024)).toFixed(1).replace('.', ',') + ' МБ';
+      }
+      fetch('./version.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (m) {
+          if (m.version) document.getElementById('ver-pill').textContent = 'Версия ' + m.version;
+          if (m.releasedAt) document.getElementById('date-pill').textContent = formatDateRu(m.releasedAt);
+          if (m.sizeBytes) document.getElementById('size-pill').textContent = formatSize(m.sizeBytes);
+          if (m.apkUrl) document.getElementById('dl-btn').href = m.apkUrl;
+          if (Array.isArray(m.releaseNotes) && m.releaseNotes.length > 0) {
+            var ul = document.getElementById('notes-list');
+            ul.innerHTML = '';
+            m.releaseNotes.forEach(function (note) {
+              var li = document.createElement('li');
+              li.textContent = note;
+              ul.appendChild(li);
+            });
+          }
+          if (m.sha256) {
+            document.getElementById('sha-box').textContent = 'SHA-256: ' + m.sha256;
+          }
+          document.getElementById('load-status').textContent = 'Манифест version.json актуален';
+        })
+        .catch(function () {
+          document.getElementById('load-status').textContent = 'Показана резервная информация — кнопка скачивания активна';
+          document.getElementById('sha-box').textContent = 'Контрольная сумма проверяется автоматически внутри приложения.';
+        });
+    })();
+  </script>
+</body>
+</html>
